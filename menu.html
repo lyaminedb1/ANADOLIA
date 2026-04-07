@@ -4,351 +4,265 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menu — Restaurant Turc ANADOLIA · Boulogne-Billancourt</title>
-  <meta name="description" content="Découvrez le menu d'ANADOLIA : lahmacun, döner, şiş kebab, börek, baklava, künefe. Cuisine turque authentique à Boulogne-Billancourt 92100.">
+  <meta name="description" content="Menu complet d'ANADOLIA : sandwiches, grillades, lahmacun, spécialités turques, burgers, desserts et boissons. Commandez sur Uber Eats ou venez sur place à Boulogne-Billancourt.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://anadolia-boulogne.fr/menu.html">
   <meta property="og:title" content="Menu — ANADOLIA Restaurant Turc Boulogne-Billancourt">
-  <meta property="og:description" content="Menu complet : entrées, grillades, spécialités turques, desserts et boissons. Cuisine authentique à Boulogne-Billancourt.">
-  <meta property="og:type" content="restaurant.menu">
   <meta property="og:locale" content="fr_FR">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
-
   <style>
-    .menu-main { padding-bottom: 80px; background: var(--bg); }
+    .menu-layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; background: var(--bg); }
 
-    .menu-cta-section {
-      padding: 80px 5%;
-      text-align: center;
-      background: var(--surface-2);
-      border-top: 1px solid rgba(181,118,42,0.1);
+    .menu-sidebar {
+      background: var(--surface);
+      border-right: 1px solid rgba(181,118,42,0.1);
+      position: sticky; top: 72px;
+      height: calc(100vh - 72px);
+      overflow-y: auto; scrollbar-width: thin;
+      scrollbar-color: rgba(181,118,42,0.2) transparent;
+      padding: 24px 0 40px;
     }
-    .menu-cta-section p {
-      font-size: 1rem;
-      color: var(--cream-muted);
-      margin-bottom: 24px;
-    }
+    .sidebar-title { font-family: var(--font-label); font-size: 0.55rem; letter-spacing: 0.25em; color: rgba(181,118,42,0.5); text-transform: uppercase; padding: 0 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); margin-bottom: 6px; }
+    .sidebar-link { display: flex; align-items: center; gap: 10px; padding: 11px 20px; font-size: 0.82rem; color: var(--cream-muted); border-left: 2px solid transparent; transition: var(--transition); cursor: pointer; text-decoration: none; }
+    .sidebar-link:hover { color: var(--cream); background: rgba(181,118,42,0.05); }
+    .sidebar-link.active { color: var(--copper); border-left-color: var(--copper); background: rgba(181,118,42,0.07); }
+    .sidebar-link .ei { font-size: 0.9rem; width: 18px; text-align: center; }
+    .sidebar-ubereats { margin: 20px 14px 0; padding: 13px 16px; background: #06C167; border-radius: 3px; display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: #fff; font-weight: 500; transition: var(--transition); text-decoration: none; }
+    .sidebar-ubereats:hover { background: #04a857; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(6,193,103,0.3); }
 
-    /* Plat du jour */
-    .plat-du-jour {
-      margin: 40px 5% 0;
-      background: linear-gradient(135deg, var(--surface-3), var(--surface-2));
-      border: 1px solid rgba(181,118,42,0.2);
-      padding: 40px 50px;
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      position: relative;
-      overflow: hidden;
-    }
-    .plat-du-jour::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: linear-gradient(to bottom, var(--copper), transparent);
-    }
-    .plat-du-jour-badge {
-      background: var(--copper);
-      color: var(--bg);
-      font-family: var(--font-label);
-      font-size: 0.55rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .plat-du-jour-emoji { font-size: 2.5rem; flex-shrink: 0; }
-    .plat-du-jour-info h3 { font-size: 1.6rem; margin-bottom: 6px; }
-    .plat-du-jour-info p { font-size: 0.85rem; color: var(--cream-muted); }
+    .menu-content { padding: 40px 5% 100px; }
 
-    @media (max-width: 600px) {
-      .plat-du-jour { flex-wrap: wrap; padding: 30px 24px; gap: 16px; }
+    .ubereats-banner { display: flex; align-items: center; justify-content: space-between; background: rgba(6,193,103,0.06); border: 1px solid rgba(6,193,103,0.2); padding: 18px 28px; margin-bottom: 50px; gap: 20px; }
+    .ubereats-banner-left { display: flex; align-items: center; gap: 14px; }
+    .ubereats-banner-text h3 { font-size: 0.95rem; color: var(--cream); margin-bottom: 2px; font-family: var(--font-body); font-weight: 500; }
+    .ubereats-banner-text p { font-size: 0.75rem; color: var(--cream-muted); }
+    .ubereats-btn { display: inline-flex; align-items: center; gap: 8px; background: #06C167; color: #fff; padding: 11px 22px; font-size: 0.82rem; font-weight: 500; border-radius: 3px; white-space: nowrap; transition: var(--transition); text-decoration: none; flex-shrink: 0; }
+    .ubereats-btn:hover { background: #04a857; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(6,193,103,0.3); }
+
+    .menu-cat { margin-bottom: 64px; scroll-margin-top: 90px; }
+    .cat-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid rgba(181,118,42,0.1); }
+    .cat-heading h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--cream); }
+    .cat-count { font-family: var(--font-label); font-size: 0.58rem; letter-spacing: 0.15em; color: var(--copper); background: rgba(181,118,42,0.1); padding: 3px 9px; }
+
+    .items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .item-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.04); display: flex; overflow: hidden; transition: border-color var(--transition), transform var(--transition); position: relative; }
+    .item-card:hover { border-color: rgba(181,118,42,0.2); transform: translateY(-2px); }
+    .item-body { flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .item-name { font-family: var(--font-display); font-size: 1.05rem; color: var(--cream); line-height: 1.2; }
+    .item-desc { font-size: 0.76rem; color: var(--cream-muted); line-height: 1.5; flex: 1; }
+    .item-price { font-family: var(--font-display); font-size: 1.1rem; color: var(--copper); margin-top: 4px; }
+    .item-img { width: 110px; height: 110px; flex-shrink: 0; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; position: relative; overflow: hidden; }
+    .item-img img { width: 100%; height: 100%; object-fit: cover; }
+    .item-add { position: absolute; bottom: 6px; right: 6px; width: 26px; height: 26px; background: #06C167; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; font-weight: bold; text-decoration: none; opacity: 0; transition: opacity var(--transition); }
+    .item-card:hover .item-add { opacity: 1; }
+
+    .menu-bottom { padding: 60px 5%; text-align: center; background: var(--surface-2); border-top: 1px solid rgba(181,118,42,0.1); }
+    .menu-bottom h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 10px; }
+    .menu-bottom p { color: var(--cream-muted); font-size: 0.9rem; margin-bottom: 28px; }
+    .bottom-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .menu-layout { grid-template-columns: 1fr; }
+      .menu-sidebar { position: static; height: auto; display: flex; align-items: center; overflow-x: auto; padding: 10px; gap: 2px; border-right: none; border-bottom: 1px solid rgba(181,118,42,0.1); scrollbar-width: none; }
+      .menu-sidebar::-webkit-scrollbar { display: none; }
+      .sidebar-title { display: none; }
+      .sidebar-link { white-space: nowrap; padding: 8px 12px; border-left: none; border-bottom: 2px solid transparent; font-size: 0.75rem; flex-shrink: 0; }
+      .sidebar-link .ei { display: none; }
+      .sidebar-link.active { border-bottom-color: var(--copper); border-left: none; background: none; }
+      .sidebar-ubereats { margin: 0; padding: 8px 12px; font-size: 0.72rem; flex-shrink: 0; }
+      .items-grid { grid-template-columns: 1fr; }
+      .ubereats-banner { flex-direction: column; align-items: flex-start; padding: 18px; }
     }
+    @media (max-width: 480px) { .item-img { width: 90px; height: 90px; font-size: 1.8rem; } }
   </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Menu",
-    "name": "Menu ANADOLIA",
-    "url": "https://anadolia-boulogne.fr/menu.html",
-    "hasMenuSection": [
-      { "@type": "MenuSection", "name": "Entrées" },
-      { "@type": "MenuSection", "name": "Grillades" },
-      { "@type": "MenuSection", "name": "Spécialités" },
-      { "@type": "MenuSection", "name": "Desserts" },
-      { "@type": "MenuSection", "name": "Boissons" }
-    ]
-  }
-  </script>
 </head>
 <body>
-
   <div class="page-overlay"></div>
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
-
   <nav class="mobile-nav">
-    <a href="index.html">Accueil</a>
-    <a href="menu.html">Menu</a>
-    <a href="histoire.html">Notre Histoire</a>
-    <a href="galerie.html">Galerie</a>
+    <a href="index.html">Accueil</a><a href="menu.html">Menu</a><a href="histoire.html">Notre Histoire</a><a href="galerie.html">Galerie</a>
     <a href="tel:+33952563852" class="mobile-nav-phone">☎ 09 52 56 38 52</a>
   </nav>
-
   <header class="navbar">
     <a href="index.html" class="nav-logo">ANADOLIA</a>
     <nav class="nav-links">
-      <a href="index.html">Accueil</a>
-      <a href="menu.html">Menu</a>
-      <a href="histoire.html">Notre Histoire</a>
-      <a href="galerie.html">Galerie</a>
+      <a href="index.html">Accueil</a><a href="menu.html">Menu</a><a href="histoire.html">Notre Histoire</a><a href="galerie.html">Galerie</a>
     </nav>
     <a href="tel:+33952563852" class="btn btn-copper nav-cta">📞 Réserver</a>
     <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </header>
 
-  <main class="menu-main">
-
-    <!-- Mini Hero -->
+  <main>
     <section class="mini-hero noise">
-      <span class="label">Restaurant ANADOLIA</span>
+      <span class="label">Restaurant ANADOLIA · Boulogne-Billancourt</span>
       <h1>Notre Menu</h1>
-      <p>Des saveurs authentiques d'Anatolie, préparées chaque jour avec passion</p>
-      <div class="breadcrumb">
-        <a href="index.html">Accueil</a>
-        <span>›</span>
-        <span>Menu</span>
-      </div>
+      <p>11h00 – 23h30 · Lundi au Samedi</p>
+      <div class="breadcrumb"><a href="index.html">Accueil</a><span>›</span><span>Menu</span></div>
     </section>
 
-    <!-- Plat du jour -->
-    <div class="plat-du-jour reveal">
-      <div class="plat-du-jour-badge">✦ Plat du Jour</div>
-      <div class="plat-du-jour-emoji">🔥</div>
-      <div class="plat-du-jour-info">
-        <h3>Adana Kebab</h3>
-        <p>Viande hachée épicée grillée à la braise, riz pilaf, salade fraîche et pain pide — La spécialité du chef.</p>
+    <div class="menu-layout">
+      <aside class="menu-sidebar">
+        <div class="sidebar-title">Menu</div>
+        <a class="sidebar-link active" href="#sandwiches"><span class="ei">🥙</span>Sandwiches</a>
+        <a class="sidebar-link" href="#grillades"><span class="ei">🔥</span>Grillades</a>
+        <a class="sidebar-link" href="#specialites"><span class="ei">⭐</span>Spécialités</a>
+        <a class="sidebar-link" href="#entrees"><span class="ei">🥗</span>Entrées</a>
+        <a class="sidebar-link" href="#burger"><span class="ei">🍔</span>Burger</a>
+        <a class="sidebar-link" href="#desserts"><span class="ei">🍯</span>Desserts</a>
+        <a class="sidebar-link" href="#boissons"><span class="ei">🥤</span>Boissons</a>
+        <a class="sidebar-link" href="#lahmacun"><span class="ei">🫓</span>Pizza Turc</a>
+        <a class="sidebar-ubereats" href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" rel="noopener">🛵 Commander Uber Eats</a>
+      </aside>
+
+      <div class="menu-content">
+        <div class="ubereats-banner reveal">
+          <div class="ubereats-banner-left">
+            <span style="font-size:1.8rem">🛵</span>
+            <div class="ubereats-banner-text">
+              <h3>Commandez en ligne — Livraison &amp; À emporter</h3>
+              <p>Disponible sur Uber Eats · Boulogne-Billancourt · 11h00–23h30</p>
+            </div>
+          </div>
+          <a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" rel="noopener" class="ubereats-btn">🛵 &nbsp;Commander sur Uber Eats</a>
+        </div>
+
+        <!-- SANDWICHES -->
+        <section class="menu-cat" id="sandwiches">
+          <div class="cat-heading reveal"><h2>Sandwiches</h2><span class="cat-count">9 articles</span></div>
+          <div class="items-grid">
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Sandwich pain galette</h3><p class="item-desc">Galette avec une viande au choix, crudités au choix, sauce au choix.</p><div class="item-price">13,50 €</div></div><div class="item-img">🥙<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Tacos Une Viande Au Choix</h3><p class="item-desc">Tacos avec mozzarella et frites dedans, avec une viande au choix.</p><div class="item-price">14,50 €</div></div><div class="item-img">🌮<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Tacos Deux Viandes au choix</h3><p class="item-desc">Tacos deux viandes au choix avec mozzarella et frites dedans.</p><div class="item-price">15,50 €</div></div><div class="item-img">🌮<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Lodos</h3><p class="item-desc">Galette avec mozzarella et légumes, sauce au choix, avec frites.</p><div class="item-price">15,00 €</div></div><div class="item-img">🥙<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Lahmacun avec frite</h3><p class="item-desc">Pizza turque avec frites, avec crudités au choix et sauce au choix.</p><div class="item-price">11,00 €</div></div><div class="item-img">🫓<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Lahmacun avec viande</h3><p class="item-desc">Pizza turque avec une viande au choix, crudités au choix et sauce au choix.</p><div class="item-price">15,00 €</div></div><div class="item-img">🫓<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Sandwiche Mix</h3><p class="item-desc">Sandwich en pain garni d'un mélange de viandes, crudités et sauce.</p><div class="item-price">13,50 €</div></div><div class="item-img">🥪<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Lodos Mix</h3><p class="item-desc">Galette avec grec veau et grec poulet, mozzarella et sauce au choix.</p><div class="item-price">15,50 €</div></div><div class="item-img">🥙<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Hamburger</h3><p class="item-desc">Steak viande hachée bœuf fromage avec 2 sauces au choix et frites.</p><div class="item-price">12,50 €</div></div><div class="item-img">🍔<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+          </div>
+        </section>
+
+        <!-- GRILLADES -->
+        <section class="menu-cat" id="grillades">
+          <div class="cat-heading reveal"><h2>Grillades</h2><span class="cat-count">16 articles</span></div>
+          <div class="items-grid">
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Döner kebab</h3><p class="item-desc">Döner kebab, salade de crudités, frites et blé, plus pain.</p><div class="item-price">20,00 €</div></div><div class="item-img">🥙<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Döner kebab poulet</h3><p class="item-desc">Döner poulet, salade de crudités, frites et blé, plus pain.</p><div class="item-price">20,00 €</div></div><div class="item-img">🍗<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Köfte</h3><p class="item-desc">Boulettes de viande hachée, salade de crudités, frites et blé.</p><div class="item-price">21,00 €</div></div><div class="item-img">🍢<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Chicken curry</h3><p class="item-desc">Poulet curry, salade de crudités, frites et blé, plus pain.</p><div class="item-price">21,00 €</div></div><div class="item-img">🍛<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Adana</h3><p class="item-desc">Brochettes de viande hachée épicée, salade, frites et blé.</p><div class="item-price">21,00 €</div></div><div class="item-img">🔥<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Chicken spécial</h3><p class="item-desc">Chicken curry, poivrons rouge et vert, salade de crudités, frites et blé.</p><div class="item-price">21,50 €</div></div><div class="item-img">🍗<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Brochette de poulet</h3><p class="item-desc">Brochettes de poulet, salade crudités, frites, blé plus pain.</p><div class="item-price">21,00 €</div></div><div class="item-img">🍢<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Côte d'agneau</h3><p class="item-desc">Côtelettes d'agneau, salade de crudités, frites et blé, plus pain.</p><div class="item-price">24,50 €</div></div><div class="item-img">🥩<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Escalope de poulet</h3><p class="item-desc">Escalope de poulet, salade de crudités, frites et blé.</p><div class="item-price">21,00 €</div></div><div class="item-img">🍗<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Steak haché</h3><p class="item-desc">Steak haché avec salade de crudités, frites et blé.</p><div class="item-price">20,00 €</div></div><div class="item-img">🥩<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Poulet mixte</h3><p class="item-desc">Escalope de poulet, brochettes de poulet, poulet curry, grec poulet.</p><div class="item-price">24,00 €</div></div><div class="item-img">🍗<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Grillade mixte</h3><p class="item-desc">Döner kebab, 1 côtelette, brochette agneau et poulet, 1 adana.</p><div class="item-price">29,00 €</div></div><div class="item-img">🔥<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Moussaka</h3><p class="item-desc">Viande hachée avec aubergine, purée de pomme de terre et fromage.</p><div class="item-price">21,00 €</div></div><div class="item-img">🍆<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Döner mixte</h3><p class="item-desc">Döner kebab et poulet, salade de crudités, frites et blé, plus pain.</p><div class="item-price">20,00 €</div></div><div class="item-img">🥙<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Brochette d'agneau</h3><p class="item-desc">Brochettes d'agneau, salade crudités, frites et blé plus pain.</p><div class="item-price">24,50 €</div></div><div class="item-img">🥩<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette végétarienne</h3><p class="item-desc">Salade de crudités, feuilles de vigne, trois entrées froides.</p><div class="item-price">14,50 €</div></div><div class="item-img">🥗<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+          </div>
+        </section>
+
+        <!-- SPÉCIALITÉS -->
+        <section class="menu-cat" id="specialites">
+          <div class="cat-heading reveal"><h2>Spécialités</h2><span class="cat-count">6 articles</span></div>
+          <div class="items-grid">
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Beyti</h3><p class="item-desc">Viande hachée enroulée dans une galette, arrosée de sauce tomate.</p><div class="item-price">25,00 €</div></div><div class="item-img">🫓<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Yogurtlu agneau</h3><p class="item-desc">Brochettes d'agneau sur le lit de yaourt et pain grillés.</p><div class="item-price">28,50 €</div></div><div class="item-img">🥩<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Yogurtlu Adana</h3><p class="item-desc">Brochette de viande hachée sur le lit de yaourt et pain grillés.</p><div class="item-price">27,00 €</div></div><div class="item-img">🔥<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Yogurtlu köfte</h3><p class="item-desc">Boulettes de viande hachée sur le lit de yaourt et pain grillés.</p><div class="item-price">27,00 €</div></div><div class="item-img">🍢<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Yogurtlu poulet</h3><p class="item-desc">Brochettes de poulet sur le lit de yaourt et pain grillés.</p><div class="item-price">27,00 €</div></div><div class="item-img">🍗<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Assiette Iskender</h3><p class="item-desc">Spécialité turque. Döner kebab sur le lit de yaourt, sauce tomate et beurre.</p><div class="item-price">24,00 €</div></div><div class="item-img">⭐<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+          </div>
+        </section>
+
+        <!-- ENTRÉES -->
+        <section class="menu-cat" id="entrees">
+          <div class="cat-heading reveal"><h2>Entrées</h2><span class="cat-count">7 articles</span></div>
+          <div class="items-grid">
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Entrée mixte</h3><p class="item-desc">Assortiment d'entrées, plus pain.</p><div class="item-price">18,50 €</div></div><div class="item-img">🥗<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Antep ezme</h3><p class="item-desc">Émincée de tomates épicées et d'autres légumes.</p><div class="item-price">8,00 €</div></div><div class="item-img">🍅<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Caviar d'aubergine</h3><p class="item-desc">Aubergine grillée, persil, poivrons rouges et huile d'olive.</p><div class="item-price">8,00 €</div></div><div class="item-img">🍆<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Salade russe</h3><p class="item-desc">Salade de légumes avec mayonnaise.</p><div class="item-price">8,00 €</div></div><div class="item-img">🥗<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Salade berger</h3><p class="item-desc">Concombre, fêta, tomates et fromage blanc turc.</p><div class="item-price">8,00 €</div></div><div class="item-img">🥗<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Yaprak sarma</h3><p class="item-desc">Feuilles de vigne farcies de riz, oignons et herbes.</p><div class="item-price">7,00 €</div></div><div class="item-img">🍃<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Humus</h3><p class="item-desc">Pois chiche plus pain.</p><div class="item-price">8,00 €</div></div><div class="item-img">🫘<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+          </div>
+        </section>
+
+        <!-- BURGER -->
+        <section class="menu-cat" id="burger">
+          <div class="cat-heading reveal"><h2>Burger</h2><span class="cat-count">3 articles</span></div>
+          <div class="items-grid">
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Hamburger</h3><p class="item-desc">Steak viande hachée bœuf fromage avec 2 sauces au choix et frites.</p><div class="item-price">12,50 €</div></div><div class="item-img">🍔<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Cheeseburger</h3><p class="item-desc">Burger fromage avec sauces au choix et frites.</p><div class="item-price">12,50 €</div></div><div class="item-img">🍔<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Double cheese</h3><p class="item-desc">Double burger fromage avec sauces au choix et frites.</p><div class="item-price">14,00 €</div></div><div class="item-img">🍔<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+          </div>
+        </section>
+
+        <!-- DESSERTS -->
+        <section class="menu-cat" id="desserts">
+          <div class="cat-heading reveal"><h2>Desserts</h2><span class="cat-count">4 articles</span></div>
+          <div class="items-grid">
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Kunefe</h3><p class="item-desc">Dessert turc réalisé à base de kadaïf croustillant et fromage fondu, sirop léger.</p><div class="item-price">9,00 €</div></div><div class="item-img">🧀<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Tarte au Daim</h3><p class="item-desc">Dessert.</p><div class="item-price">5,90 €</div></div><div class="item-img">🎂<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Yaourt miel</h3><p class="item-desc">Yaourt nature avec miel fait maison.</p><div class="item-price">6,50 €</div></div><div class="item-img">🍯<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Tiramisu</h3><p class="item-desc">Biscuits imbibés de café, crème au mascarpone et cacao.</p><div class="item-price">5,00 €</div></div><div class="item-img">☕<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+          </div>
+        </section>
+
+        <!-- BOISSONS -->
+        <section class="menu-cat" id="boissons">
+          <div class="cat-heading reveal"><h2>Boissons</h2><span class="cat-count">18 articles</span></div>
+          <div class="items-grid">
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Coca-Cola</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🥤<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Coca-Cola zéro</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🥤<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Coca-Cola cherry</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🥤<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Fanta</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🧡<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Fanta citron</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🍋<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Fanta exotique</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🌴<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Fanta fraise kiwi</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🍓<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Orangina</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🍊<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Oasis tropical</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🌺<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Sprite</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">💚<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">7 Up</h3><p class="item-desc">33 cl.</p><div class="item-price">3,00 €</div></div><div class="item-img">💚<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">7 Up mojito</h3><p class="item-desc">33 cl.</p><div class="item-price">3,00 €</div></div><div class="item-img">🍃<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Perrier</h3><p class="item-desc">33 cl.</p><div class="item-price">3,00 €</div></div><div class="item-img">💧<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Schweppes Agrum/Pomme/Citron</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🥂<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Tropico</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🌴<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Ice Tea</h3><p class="item-desc">33 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">🍵<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Eau</h3><p class="item-desc">50 cl.</p><div class="item-price">2,20 €</div></div><div class="item-img">💧<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Ayran</h3><p class="item-desc">25 cl. Yaourt nature à boire.</p><div class="item-price">2,20 €</div></div><div class="item-img">🥛<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+          </div>
+        </section>
+
+        <!-- PIZZA TURC (LAHMACUN) -->
+        <section class="menu-cat" id="lahmacun">
+          <div class="cat-heading reveal"><h2>Pizza Turc (Lahmacun)</h2><span class="cat-count">2 articles</span></div>
+          <div class="items-grid">
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Lahmacun</h3><p class="item-desc">Viande hachée, poivrons rouge-vert, tomate, persil — servis avec frites.</p><div class="item-price">9,00 €</div></div><div class="item-img">🫓<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+            <article class="item-card reveal"><div class="item-body"><h3 class="item-name">Lahmacun kebab</h3><p class="item-desc">Lahmacun avec kebab veau ou poulet, servi avec frites.</p><div class="item-price">15,00 €</div></div><div class="item-img">🫓<a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" class="item-add">+</a></div></article>
+          </div>
+        </section>
+
       </div>
     </div>
 
-    <!-- Category Filter Bar -->
-    <div class="menu-filter-bar" role="tablist" aria-label="Filtrer par catégorie">
-      <button class="filter-tab active" data-filter="all" role="tab">Tout</button>
-      <button class="filter-tab" data-filter="entrees" role="tab">Entrées</button>
-      <button class="filter-tab" data-filter="grillades" role="tab">Grillades</button>
-      <button class="filter-tab" data-filter="specialites" role="tab">Spécialités</button>
-      <button class="filter-tab" data-filter="desserts" role="tab">Desserts</button>
-      <button class="filter-tab" data-filter="boissons" role="tab">Boissons</button>
+    <div class="menu-bottom">
+      <h2>Envie de commander ?</h2>
+      <p>Passez commande en ligne ou appelez-nous directement.</p>
+      <div class="bottom-btns">
+        <a href="https://www.ubereats.com/fr/store/anadolia/9TpC-wT_Xk6iKX-s1l4iZQ" target="_blank" rel="noopener" class="ubereats-btn" style="font-size:0.9rem;padding:14px 28px">🛵 &nbsp;Commander sur Uber Eats</a>
+        <a href="tel:+33952563852" class="btn btn-ghost" style="padding:14px 28px">📞 &nbsp;09 52 56 38 52</a>
+      </div>
     </div>
-
-    <!-- ─── ENTRÉES ─── -->
-    <section class="menu-category" data-category="entrees" id="entrees" aria-labelledby="entrees-title">
-      <div class="menu-category-title reveal">
-        <h2 id="entrees-title">Entrées</h2>
-        <div class="copper-line" style="flex:1"></div>
-      </div>
-      <div class="menu-grid">
-        <article class="menu-item reveal">
-          <div class="menu-item-emoji">🥗</div>
-          <div class="menu-item-info">
-            <h3>Mezze Maison</h3>
-            <p>Assortiment généreux de mezze froids : houmous maison, cacık, haydari, dolma et olives marinées</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.1s">
-          <div class="menu-item-emoji">🥐</div>
-          <div class="menu-item-info">
-            <h3>Börek</h3>
-            <p>Feuilleté croustillant farci au fromage blanc et persil, ou à la viande hachée épicée. Préparé chaque matin.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.15s">
-          <div class="menu-item-emoji">🍵</div>
-          <div class="menu-item-info">
-            <h3>Soupe de Lentilles</h3>
-            <p>Mercimek çorbası — velouté onctueux de lentilles rouges aux épices douces, servi avec citron et pain</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.2s">
-          <div class="menu-item-emoji">🥒</div>
-          <div class="menu-item-info">
-            <h3>Cacık</h3>
-            <p>Yaourt frais au concombre râpé, menthe et ail — frais, léger et désaltérant. Parfait pour commencer.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ─── GRILLADES ─── -->
-    <section class="menu-category" data-category="grillades" id="grillades" aria-labelledby="grillades-title">
-      <div class="menu-category-title reveal">
-        <h2 id="grillades-title">Grillades</h2>
-        <div class="copper-line" style="flex:1"></div>
-      </div>
-      <div class="menu-grid">
-        <article class="menu-item reveal">
-          <div class="menu-item-emoji">🔥</div>
-          <div class="menu-item-info">
-            <h3>Adana Kebab</h3>
-            <p>Viande hachée épicée façonnée à la main et grillée à la braise. Servi avec riz pilaf, salade et pain pide.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.1s">
-          <div class="menu-item-emoji">🍢</div>
-          <div class="menu-item-info">
-            <h3>Şiş Kebab</h3>
-            <p>Brochettes de viande marinée aux herbes et épices orientales, grillées lentement sur charbon de bois.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.15s">
-          <div class="menu-item-emoji">🥙</div>
-          <div class="menu-item-info">
-            <h3>Döner Assiette</h3>
-            <p>Döner kebab tranché fin, servi en assiette avec riz pilaf, salade fraîche et sauce maison.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.2s">
-          <div class="menu-item-emoji">🍗</div>
-          <div class="menu-item-info">
-            <h3>Tavuk Şiş</h3>
-            <p>Brochettes de poulet mariné au yaourt, paprika et cumin. Tendres, parfumées, cuites à la perfection.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ─── SPÉCIALITÉS ─── -->
-    <section class="menu-category" data-category="specialites" id="specialites" aria-labelledby="specialites-title">
-      <div class="menu-category-title reveal">
-        <h2 id="specialites-title">Spécialités</h2>
-        <div class="copper-line" style="flex:1"></div>
-      </div>
-      <div class="menu-grid">
-        <article class="menu-item reveal">
-          <div class="menu-item-emoji">🫓</div>
-          <div class="menu-item-info">
-            <h3>Lahmacun</h3>
-            <p>La pizza turque par excellence — pâte fine et croustillante, viande hachée aux légumes et épices. Un must.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.1s">
-          <div class="menu-item-emoji">🫕</div>
-          <div class="menu-item-info">
-            <h3>Pide Fromage</h3>
-            <p>Barque de pain moelleux garnie de fromage beyaz peynir fondu. Dorée au four, servie bien chaude.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.15s">
-          <div class="menu-item-emoji">🫕</div>
-          <div class="menu-item-info">
-            <h3>Pide Viande</h3>
-            <p>Barque de pain garnie de viande hachée épicée, poivrons et oignons. Croustillante dehors, fondante dedans.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.2s">
-          <div class="menu-item-emoji">🥟</div>
-          <div class="menu-item-info">
-            <h3>Mantı</h3>
-            <p>Raviolis turcs faits maison, nappés de sauce yaourt à l'ail et de beurre au paprika fumé. Un voyage en soi.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ─── DESSERTS ─── -->
-    <section class="menu-category" data-category="desserts" id="desserts" aria-labelledby="desserts-title">
-      <div class="menu-category-title reveal">
-        <h2 id="desserts-title">Desserts</h2>
-        <div class="copper-line" style="flex:1"></div>
-      </div>
-      <div class="menu-grid">
-        <article class="menu-item reveal">
-          <div class="menu-item-emoji">🍯</div>
-          <div class="menu-item-info">
-            <h3>Baklava</h3>
-            <p>Feuilleté aux pistaches d'Antep, généreusement arrosé de sirop de fleur d'oranger. La douceur ottomane.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.1s">
-          <div class="menu-item-emoji">🧀</div>
-          <div class="menu-item-info">
-            <h3>Künefe</h3>
-            <p>Fromage fondant chaud, enfermé dans du kadaïf doré croustillant, nappé d'un sirop léger. Chaud et irrésistible.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.15s">
-          <div class="menu-item-emoji">🍚</div>
-          <div class="menu-item-info">
-            <h3>Sütlaç</h3>
-            <p>Riz au lait turc traditionnel, délicatement parfumé à la vanille et légèrement gratiné au four.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ─── BOISSONS ─── -->
-    <section class="menu-category" data-category="boissons" id="boissons" aria-labelledby="boissons-title">
-      <div class="menu-category-title reveal">
-        <h2 id="boissons-title">Boissons</h2>
-        <div class="copper-line" style="flex:1"></div>
-      </div>
-      <div class="menu-grid">
-        <article class="menu-item reveal">
-          <div class="menu-item-emoji">🥛</div>
-          <div class="menu-item-info">
-            <h3>Ayran</h3>
-            <p>La boisson turque par excellence — yaourt, eau, sel. Fraîche, désaltérante, parfaite avec les grillades.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.1s">
-          <div class="menu-item-emoji">🫖</div>
-          <div class="menu-item-info">
-            <h3>Çay — Thé Turc</h3>
-            <p>Thé noir turc fort servi dans le traditionnel verre tulipe. Le rituel de fin de repas, à la turque.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-        <article class="menu-item reveal" style="transition-delay:0.15s">
-          <div class="menu-item-emoji">💧</div>
-          <div class="menu-item-info">
-            <h3>Eau &amp; Sodas</h3>
-            <p>Eaux plates et gazeuses, sodas et jus de fruits. Demandez notre sélection du moment.</p>
-          </div>
-          <div class="menu-item-price">— €</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <div class="menu-cta-section reveal">
-      <p>Une question sur le menu ou une allergie alimentaire ?<br>Notre équipe est à votre écoute.</p>
-      <a href="tel:+33952563852" class="btn-call">📞 &nbsp;09 52 56 38 52</a>
-    </div>
-
   </main>
 
   <footer role="contentinfo">
@@ -360,10 +274,7 @@
       </div>
       <nav class="footer-nav">
         <h4>Pages</h4>
-        <a href="index.html">Accueil</a>
-        <a href="menu.html">Notre Menu</a>
-        <a href="histoire.html">Notre Histoire</a>
-        <a href="galerie.html">Galerie</a>
+        <a href="index.html">Accueil</a><a href="menu.html">Notre Menu</a><a href="histoire.html">Notre Histoire</a><a href="galerie.html">Galerie</a>
       </nav>
       <div class="footer-nap">
         <h4>Nous Trouver</h4>
@@ -378,11 +289,34 @@
     </div>
   </footer>
 
-  <div class="floating-cta">
-    <a href="tel:+33952563852">📞 Appeler</a>
-  </div>
+  <div class="floating-cta"><a href="tel:+33952563852">📞 Appeler</a></div>
 
   <script src="js/main.js" defer></script>
-  <script src="js/menu-filter.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('.menu-cat');
+      const links = document.querySelectorAll('.sidebar-link');
+      const navbar = document.querySelector('.navbar');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const id = e.target.id;
+            links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+          }
+        });
+      }, { rootMargin: `-${(navbar?.offsetHeight || 72) + 20}px 0px -60% 0px` });
+      sections.forEach(s => obs.observe(s));
+      links.forEach(link => {
+        link.addEventListener('click', e => {
+          const href = link.getAttribute('href');
+          if (href?.startsWith('#')) {
+            e.preventDefault();
+            const t = document.querySelector(href);
+            if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - (navbar?.offsetHeight || 72) - 20, behavior: 'smooth' });
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
