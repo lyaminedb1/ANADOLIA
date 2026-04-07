@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anadolia-boulogne.fr/sitemap.xml

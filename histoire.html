@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notre Histoire — ANADOLIA Restaurant Turc Boulogne-Billancourt</title>
+  <meta name="description" content="L'histoire d'ANADOLIA, restaurant turc authentique à Boulogne-Billancourt. Découvrez notre passion pour la cuisine anatolienne traditionnelle et nos valeurs.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anadolia-boulogne.fr/histoire.html">
+  <meta property="og:title" content="Notre Histoire — ANADOLIA Restaurant Turc Boulogne-Billancourt">
+  <meta property="og:description" content="L'histoire d'ANADOLIA — passion, authenticité et cuisine anatolienne au cœur de Boulogne-Billancourt.">
+  <meta property="og:locale" content="fr_FR">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ─── Timeline Section ─── */
+    .timeline-section {
+      padding: 100px 5%;
+      background: var(--bg);
+      position: relative;
+    }
+    .timeline-section .section-header { margin-bottom: 80px; }
+    .timeline-wrap { position: relative; max-width: 900px; margin: 0 auto; }
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--copper) 10%, var(--copper) 90%, transparent);
+      transform: translateX(-50%);
+    }
+    @media (max-width: 768px) {
+      .timeline-line { left: 20px; transform: none; }
+      .timeline-node {
+        display: block !important;
+        padding-left: 60px;
+        padding-right: 0;
+      }
+      .node-empty { display: none !important; }
+      .node-dot { position: absolute; left: 12px; top: 50px; }
+      .node-content {
+        text-align: left !important;
+        transform: translateX(0) !important;
+        padding: 0 !important;
+      }
+    }
+
+    /* ─── SEO Text Section ─── */
+    .anatolie-section {
+      padding: 100px 5%;
+      background: var(--surface);
+      position: relative;
+    }
+    .anatolie-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 60px;
+    }
+    .anatolie-text p {
+      color: var(--cream-muted);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+    .anatolie-text p:last-child { margin-bottom: 0; }
+    .anatolie-map {
+      position: sticky;
+      top: 100px;
+    }
+    @media (max-width: 768px) {
+      .anatolie-grid { grid-template-columns: 1fr; gap: 40px; }
+      .anatolie-map { position: static; }
+    }
+
+    /* Turkey map SVG */
+    .turkey-map-wrap {
+      background: var(--surface-2);
+      border: 1px solid rgba(181,118,42,0.15);
+      padding: 40px;
+      text-align: center;
+    }
+    .turkey-map-wrap h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--cream); }
+    .turkey-map-wrap p { font-size: 0.8rem; color: var(--cream-muted); }
+
+    /* Galerie Teaser */
+    .galerie-teaser {
+      padding: 80px 5%;
+      background: var(--bg);
+    }
+    .galerie-teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 40px 0;
+    }
+    .galerie-teaser-item {
+      aspect-ratio: 4/3;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--cream-muted);
+      transition: border-color var(--transition);
+    }
+    .galerie-teaser-item:hover { border-color: rgba(181,118,42,0.3); }
+    .galerie-teaser-item span:first-child { font-size: 1.8rem; }
+    @media (max-width: 600px) { .galerie-teaser-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Values */
+    .valeurs-section { padding: 0; }
+  </style>
+</head>
+<body>
+
+  <div class="page-overlay"></div>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <nav class="mobile-nav">
+    <a href="index.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="histoire.html">Notre Histoire</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="tel:+33952563852" class="mobile-nav-phone">☎ 09 52 56 38 52</a>
+  </nav>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-logo">ANADOLIA</a>
+    <nav class="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="menu.html">Menu</a>
+      <a href="histoire.html">Notre Histoire</a>
+      <a href="galerie.html">Galerie</a>
+    </nav>
+    <a href="tel:+33952563852" class="btn btn-copper nav-cta">📞 Réserver</a>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+
+    <!-- Mini Hero -->
+    <section class="mini-hero noise">
+      <span class="label">ANADOLIA · Boulogne-Billancourt</span>
+      <h1>Notre Histoire</h1>
+      <p>L'authenticité turque, chaque jour depuis le premier jour</p>
+      <div class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <span>Notre Histoire</span>
+      </div>
+    </section>
+
+    <!-- ─── TIMELINE ─── -->
+    <section class="timeline-section" aria-labelledby="timeline-heading">
+      <div class="section-header text-center reveal">
+        <span class="label">Notre Parcours</span>
+        <h2 id="timeline-heading">Une Histoire<br><em>bâtie plat après plat</em></h2>
+      </div>
+      <div class="timeline-wrap">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <div class="timeline-node">
+          <div class="node-content">
+            <div class="node-year">Les Origines</div>
+            <h3 class="node-title">La Cuisine Anatolienne</h3>
+            <p class="node-text">Héritée de générations en générations, la cuisine turque porte en elle des siècles de traditions et de savoir-faire. C'est cette richesse que nous avons voulu partager ici, à Boulogne-Billancourt.</p>
+          </div>
+          <div class="node-dot"><div class="node-dot-inner"></div></div>
+          <div class="node-empty"></div>
+        </div>
+
+        <div class="timeline-node">
+          <div class="node-empty"></div>
+          <div class="node-dot"><div class="node-dot-inner"></div></div>
+          <div class="node-content">
+            <div class="node-year">L'Ouverture</div>
+            <h3 class="node-title">41 Rue Nationale</h3>
+            <p class="node-text">ANADOLIA ouvre ses portes au cœur de Boulogne-Billancourt avec une vision claire : proposer une cuisine turque authentique, sans compromis, dans un espace chaleureux qui fait honneur à nos racines anatoliennes.</p>
+          </div>
+        </div>
+
+        <div class="timeline-node">
+          <div class="node-content">
+            <div class="node-year">La Fidélité</div>
+            <h3 class="node-title">Une Communauté qui Grandit</h3>
+            <p class="node-text">Plat après plat, table après table, ANADOLIA construit une communauté de fidèles — des habitués qui reviennent chaque semaine, des familles qui fêtent leurs moments importants chez nous, des voisins devenus amis.</p>
+          </div>
+          <div class="node-dot"><div class="node-dot-inner"></div></div>
+          <div class="node-empty"></div>
+        </div>
+
+        <div class="timeline-node">
+          <div class="node-empty"></div>
+          <div class="node-dot"><div class="node-dot-inner"></div></div>
+          <div class="node-content">
+            <div class="node-year">Aujourd'hui · 316 avis Google</div>
+            <h3 class="node-title">4.2 / 5 — Et Ça Continue</h3>
+            <p class="node-text">Chaque service est une célébration des saveurs d'Anatolie, au cœur des Hauts-de-Seine. Nous n'avons pas changé notre recette — pourquoi le ferions-nous ? L'authenticité, c'est notre marque de fabrique.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── NOS VALEURS ─── -->
+    <section class="valeurs-section" aria-labelledby="valeurs-heading">
+      <div style="padding: 60px 5% 20px; text-align:center; background: var(--surface-2);">
+        <span class="label reveal" style="display:block;margin-bottom:12px">Ce qui nous guide</span>
+        <h2 id="valeurs-heading" class="reveal">Nos Valeurs</h2>
+      </div>
+      <div class="valeur-panel">
+        <div class="valeur-number" aria-hidden="true">01</div>
+        <div class="valeur-content reveal-left">
+          <div class="valeur-icon">🫶</div>
+          <h2>Authenticité</h2>
+          <p>
+            Nos recettes sont transmises de génération en génération. Pas de raccourcis, pas de compromis.
+            Les épices viennent d'Anatolie, les techniques respectent la tradition. Quand vous mangez chez ANADOLIA,
+            vous goûtez à quelque chose de vrai.
+          </p>
+        </div>
+      </div>
+      <div class="valeur-panel">
+        <div class="valeur-number" aria-hidden="true">02</div>
+        <div class="valeur-content reveal">
+          <div class="valeur-icon">🌿</div>
+          <h2>Qualité</h2>
+          <p>
+            Chaque ingrédient est sélectionné avec soin. Le pain est cuit chaque matin. Les viandes sont marinées
+            la veille. Les légumes sont frais. Ce n'est pas de la rhétorique — c'est visible dans l'assiette,
+            et vous le sentirez dès la première bouchée.
+          </p>
+        </div>
+      </div>
+      <div class="valeur-panel">
+        <div class="valeur-number" aria-hidden="true">03</div>
+        <div class="valeur-content reveal-right">
+          <div class="valeur-icon">🤝</div>
+          <h2>Convivialité</h2>
+          <p>
+            Chez ANADOLIA, vous n'êtes pas juste un client. Vous êtes l'invité que l'on attendait.
+            L'accueil chaleureux fait partie de l'expérience au même titre que la nourriture.
+            En Anatolie, recevoir est un art — nous le pratiquons chaque jour, rue Nationale.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── LA CUISINE ANATOLIENNE (SEO) ─── -->
+    <section class="anatolie-section noise" aria-labelledby="anatolie-heading">
+      <div class="section-header reveal" style="text-align:center">
+        <span class="label">Culture &amp; Tradition</span>
+        <h2 id="anatolie-heading">La Richesse de la<br><em>Cuisine Anatolienne</em></h2>
+      </div>
+      <div class="anatolie-grid">
+        <div class="anatolie-text">
+          <p class="reveal">
+            L'Anatolie — ce vaste plateau au cœur de la Turquie actuelle — est le berceau d'une des cuisines les plus riches et les plus variées au monde. Carrefour de civilisations millénaires, cette région a su fusionner les influences grecques, perses, arabes et ottomanes pour créer une gastronomie d'une profondeur incomparable. C'est cette cuisine que nous vous proposons à Boulogne-Billancourt.
+          </p>
+          <p class="reveal">
+            Le <strong style="color:var(--cream)">lahmacun</strong>, souvent appelé "pizza turque", est bien plus qu'une simple galette : c'est un symbole de convivialité, servi à chaque repas de famille depuis des siècles. Le <strong style="color:var(--cream)">kebab</strong> — bien loin de l'image qu'on lui prête parfois — est en Anatolie un art de la grillade élaboré, où la qualité de la viande et le savoir-faire du cuisinier font toute la différence. Le <strong style="color:var(--cream)">börek</strong>, lui, est une tradition du petit-déjeuner et du goûter, que les mères et grand-mères préparent encore à la main.
+          </p>
+          <p class="reveal">
+            À Boulogne-Billancourt, dans les Hauts-de-Seine, ANADOLIA s'est donné la mission d'être l'ambassadeur de cette culture culinaire. Proche de Paris, accessible depuis tout l'ouest parisien, notre restaurant propose une expérience authentique : pas une interprétation moderne, pas une version allégée — la vraie cuisine turque, celle qui réchauffe et qui rassemble.
+          </p>
+          <p class="reveal">
+            Le repas turc est avant tout un acte social. On ne mange pas seul en Anatolie — on partage, on prolonge, on commande encore. Le thé arrive après le dessert, la conversation continue. Chez ANADOLIA à Boulogne-Billancourt, nous cultivons cet esprit : chaque table est une invitation à ralentir et à savourer.
+          </p>
+        </div>
+        <div class="anatolie-map reveal-right">
+          <div class="turkey-map-wrap">
+            <!-- Stylized Turkey map / region indicator -->
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;opacity:0.7;margin-bottom:20px">
+              <!-- Simplified Turkey silhouette -->
+              <path d="M 40 100 L 60 80 L 100 70 L 150 65 L 200 60 L 250 65 L 300 70 L 330 80 L 360 90 L 370 110 L 350 130 L 310 140 L 280 150 L 260 160 L 240 155 L 220 160 L 200 165 L 180 160 L 160 155 L 140 160 L 120 150 L 80 130 L 50 115 Z"
+                fill="none" stroke="#B5762A" stroke-width="1.5" opacity="0.5"/>
+              <!-- Anatolia region highlight -->
+              <ellipse cx="220" cy="110" rx="80" ry="45" fill="rgba(181,118,42,0.08)" stroke="#B5762A" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+              <!-- Marker -->
+              <circle cx="220" cy="110" r="6" fill="#B5762A" opacity="0.9"/>
+              <circle cx="220" cy="110" r="14" fill="rgba(181,118,42,0.15)" stroke="#B5762A" stroke-width="0.5"/>
+              <!-- Label -->
+              <text x="220" y="140" text-anchor="middle" font-family="Cinzel, serif" font-size="9" fill="#B5762A" opacity="0.8" letter-spacing="2">ANATOLIE</text>
+            </svg>
+            <h3>L'Anatolie</h3>
+            <p>Le cœur de la Turquie, berceau d'une cuisine millénaire — c'est là que naissent nos recettes.</p>
+          </div>
+
+          <!-- Quick facts -->
+          <div style="margin-top:16px;border:1px solid rgba(181,118,42,0.12);background:var(--surface);padding:28px 24px">
+            <h3 style="font-size:1.2rem;margin-bottom:20px;color:var(--cream)">Le Saviez-Vous ?</h3>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="color:var(--copper);font-size:1.1rem;flex-shrink:0">✦</span>
+                <p style="font-size:0.82rem;color:var(--cream-muted);line-height:1.6">Le lahmacun date de l'Anatolie ancienne — on retrouve sa trace dans des textes du XIVe siècle.</p>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="color:var(--copper);font-size:1.1rem;flex-shrink:0">✦</span>
+                <p style="font-size:0.82rem;color:var(--cream-muted);line-height:1.6">Le baklava, symbole de la pâtisserie ottomane, était servi à la cour du Sultan à Istanbul.</p>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="color:var(--copper);font-size:1.1rem;flex-shrink:0">✦</span>
+                <p style="font-size:0.82rem;color:var(--cream-muted);line-height:1.6">En Turquie, le thé (çay) est la boisson nationale. Les Turcs en consomment en moyenne 3,5 kg par an.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── GALERIE TEASER ─── -->
+    <section class="galerie-teaser" aria-labelledby="galerie-teaser-heading">
+      <div class="section-header reveal" style="text-align:center">
+        <span class="label">En Images</span>
+        <h2 id="galerie-teaser-heading">Un Aperçu de<br><em>Notre Univers</em></h2>
+      </div>
+      <div class="galerie-teaser-grid">
+        <div class="galerie-teaser-item reveal"><span>🫓</span><span>Nos Plats</span></div>
+        <div class="galerie-teaser-item reveal" style="transition-delay:0.1s"><span>🍽️</span><span>La Salle</span></div>
+        <div class="galerie-teaser-item reveal" style="transition-delay:0.2s"><span>👨‍🍳</span><span>Notre Équipe</span></div>
+      </div>
+      <div style="text-align:center" class="reveal">
+        <a href="galerie.html" class="btn btn-ghost">Voir la galerie complète →</a>
+      </div>
+    </section>
+
+    <!-- ─── CITATION FINALE ─── -->
+    <section class="citation-section noise" aria-label="Notre philosophie">
+      <div class="reveal">
+        <p class="citation-text">
+          "Chaque plat raconte une histoire.<br>Venez l'écouter."
+        </p>
+        <div class="citation-ornament" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+        <address style="font-style:normal;text-align:center;color:var(--cream-muted);font-size:0.85rem;margin-bottom:32px">
+          41 Rue Nationale · 92100 Boulogne-Billancourt
+        </address>
+        <div style="text-align:center">
+          <a href="tel:+33952563852" class="btn-call">📞 &nbsp;09 52 56 38 52</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">ANADOLIA</div>
+        <p class="footer-tagline">Cuisine turque authentique au cœur de Boulogne-Billancourt, à deux pas de Paris.</p>
+        <a href="https://maps.app.goo.gl/QNvLQimZy1smjtLL7" target="_blank" rel="noopener" class="footer-review-btn">⭐ Laisser un avis Google →</a>
+      </div>
+      <nav class="footer-nav">
+        <h4>Pages</h4>
+        <a href="index.html">Accueil</a>
+        <a href="menu.html">Notre Menu</a>
+        <a href="histoire.html">Notre Histoire</a>
+        <a href="galerie.html">Galerie</a>
+      </nav>
+      <div class="footer-nap">
+        <h4>Nous Trouver</h4>
+        <address class="nap-block" style="font-style:normal">
+          <p><strong style="color:var(--cream)">ANADOLIA</strong><br>41 Rue Nationale<br>92100 Boulogne-Billancourt<br><a href="tel:+33952563852">+33 9 52 56 38 52</a><br><br>Lun–Sam : 11h00 – 23h30<br>Dimanche : Fermé</p>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ANADOLIA · Tous droits réservés</p>
+      <a href="https://maps.app.goo.gl/QNvLQimZy1smjtLL7" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+  </footer>
+
+  <div class="floating-cta"><a href="tel:+33952563852">📞 Appeler</a></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

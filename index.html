@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>ANADOLIA — Restaurant Turc Authentique à Boulogne-Billancourt</title>
+  <meta name="description" content="ANADOLIA, restaurant turc authentique à Boulogne-Billancourt (92100). Lahmacun, adana kebab, börek, baklava. Ouvert lun–sam 11h–23h30. ☎ 09 52 56 38 52">
+  <meta name="keywords" content="restaurant turc Boulogne-Billancourt, ANADOLIA, lahmacun, kebab, börek, cuisine turque, restaurant 92100, restaurant turc Hauts-de-Seine">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anadolia-boulogne.fr/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="ANADOLIA — Restaurant Turc Authentique à Boulogne-Billancourt">
+  <meta property="og:description" content="Cuisine turque authentique à Boulogne-Billancourt. 4.2⭐ · 316 avis Google. Lahmacun, kebab, börek, baklava.">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:url" content="https://anadolia-boulogne.fr/">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Critical inline styles -->
+  <style>
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 60%, rgba(181,118,42,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 30% at 20% 30%, rgba(122,32,32,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(122,32,32,0.08) 0%, transparent 60%),
+        #0A0A0A;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 20px;
+    }
+    .hero-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(181,118,42,0.8);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .hero-label::before,
+    .hero-label::after {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: rgba(181,118,42,0.4);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(4rem, 14vw, 10rem);
+      letter-spacing: 0.12em;
+      color: #F5EDD6;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 20px 0 24px;
+    }
+    .hero-divider .line {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(181,118,42,0.6));
+    }
+    .hero-divider .line.right {
+      background: linear-gradient(90deg, rgba(181,118,42,0.6), transparent);
+    }
+    .hero-divider .diamond {
+      width: 6px; height: 6px;
+      background: #B5762A;
+      transform: rotate(45deg);
+    }
+    .hero-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: #C8B99A;
+      margin-bottom: 48px;
+      letter-spacing: 0.05em;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* HISTOIRE PREVIEW */
+    .histoire-preview {
+      padding: 100px 5%;
+      background: #141414;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+    }
+    .histoire-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.3;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .histoire-text .label { display: block; margin-bottom: 16px; }
+    .histoire-text h2 { margin-bottom: 20px; }
+    .histoire-text p { color: #C8B99A; font-size: 0.95rem; line-height: 1.8; margin-bottom: 32px; }
+    .histoire-deco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .geometric-pattern {
+      width: 300px;
+      height: 300px;
+      opacity: 0.15;
+    }
+
+    /* SPECS VEDETTES */
+    .specs-section {
+      padding: 100px 5%;
+      background: #0A0A0A;
+    }
+
+    /* HISTORY LINK */
+    .link-copper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #B5762A;
+      border-bottom: 1px solid rgba(181,118,42,0.3);
+      padding-bottom: 4px;
+      transition: all 0.35s ease;
+    }
+    .link-copper:hover {
+      color: #D4924A;
+      border-bottom-color: #D4924A;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .histoire-preview { grid-template-columns: 1fr; gap: 50px; }
+      .histoire-deco { display: none; }
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "ANADOLIA",
+    "image": "https://anadolia-boulogne.fr/images/og-image.jpg",
+    "url": "https://anadolia-boulogne.fr",
+    "telephone": "+33952563852",
+    "priceRange": "€€",
+    "servesCuisine": "Turkish",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "41 Rue Nationale",
+      "addressLocality": "Boulogne-Billancourt",
+      "postalCode": "92100",
+      "addressCountry": "FR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 48.8276578,
+      "longitude": 2.2414733
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        "opens": "11:00",
+        "closes": "23:30"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.2",
+      "reviewCount": "316"
+    },
+    "hasMap": "https://maps.app.goo.gl/QNvLQimZy1smjtLL7"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Page Transition Overlay -->
+  <div class="page-overlay"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <a href="index.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="histoire.html">Notre Histoire</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="tel:+33952563852" class="mobile-nav-phone">☎ 09 52 56 38 52</a>
+  </nav>
+
+  <!-- Navbar -->
+  <header class="navbar" role="banner">
+    <a href="index.html" class="nav-logo" aria-label="ANADOLIA — Accueil">ANADOLIA</a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="menu.html">Menu</a>
+      <a href="histoire.html">Notre Histoire</a>
+      <a href="galerie.html">Galerie</a>
+    </nav>
+    <a href="tel:+33952563852" class="btn btn-copper nav-cta" aria-label="Appeler ANADOLIA">📞 Réserver</a>
+    <button class="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero noise" aria-label="Bienvenue chez ANADOLIA">
+      <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <p class="hero-label">Boulogne-Billancourt · Cuisine Turque</p>
+        <h1 class="hero-title">ANADOLIA</h1>
+        <div class="hero-divider">
+          <span class="line"></span>
+          <span class="diamond"></span>
+          <span class="diamond" style="opacity:0.4;margin:0 -8px"></span>
+          <span class="diamond"></span>
+          <span class="line right"></span>
+        </div>
+        <p class="hero-subtitle">Saveurs d'Anatolie au cœur de Paris</p>
+        <div class="hero-ctas">
+          <a href="menu.html" class="btn btn-copper">Voir le Menu</a>
+          <a href="tel:+33952563852" class="btn btn-ghost">Nous Appeler</a>
+        </div>
+      </div>
+      <div class="scroll-indicator hero-scroll" aria-hidden="true">
+        <span>Découvrir</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ─── TICKER ─── -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Lahmacun</span><span class="dot">✦</span>
+        <span>Adana Kebab</span><span class="dot">✦</span>
+        <span>Börek</span><span class="dot">✦</span>
+        <span>Şiş Kebab</span><span class="dot">✦</span>
+        <span>Baklava</span><span class="dot">✦</span>
+        <span>Künefe</span><span class="dot">✦</span>
+        <span>Pide</span><span class="dot">✦</span>
+        <span>Mantı</span><span class="dot">✦</span>
+        <span>Mezze</span><span class="dot">✦</span>
+        <span>Çay Turc</span><span class="dot">✦</span>
+        <!-- Duplicate for infinite loop -->
+        <span>Lahmacun</span><span class="dot">✦</span>
+        <span>Adana Kebab</span><span class="dot">✦</span>
+        <span>Börek</span><span class="dot">✦</span>
+        <span>Şiş Kebab</span><span class="dot">✦</span>
+        <span>Baklava</span><span class="dot">✦</span>
+        <span>Künefe</span><span class="dot">✦</span>
+        <span>Pide</span><span class="dot">✦</span>
+        <span>Mantı</span><span class="dot">✦</span>
+        <span>Mezze</span><span class="dot">✦</span>
+        <span>Çay Turc</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ─── APERÇU NOTRE HISTOIRE ─── -->
+    <section class="histoire-preview noise" aria-labelledby="histoire-heading">
+      <div class="histoire-text reveal-left">
+        <span class="label">Notre Histoire</span>
+        <h2 id="histoire-heading">Une Passion Née<br><em>en Anatolie</em></h2>
+        <p>
+          Depuis le premier jour au 41 Rue Nationale, ANADOLIA porte une seule obsession :
+          vous faire vivre l'authenticité de la cuisine turque. À deux pas de Paris, au cœur
+          de Boulogne-Billancourt, chaque plat est une invitation à voyager.
+        </p>
+        <a href="histoire.html" class="link-copper">Découvrir notre histoire →</a>
+      </div>
+      <div class="histoire-deco reveal-right" aria-hidden="true">
+        <!-- Geometric Ottoman Pattern SVG -->
+        <svg class="geometric-pattern" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <circle cx="150" cy="150" r="140" stroke="#B5762A" stroke-width="1" opacity="0.6"/>
+          <circle cx="150" cy="150" r="110" stroke="#B5762A" stroke-width="0.5" opacity="0.4"/>
+          <circle cx="150" cy="150" r="80"  stroke="#B5762A" stroke-width="0.5" opacity="0.3"/>
+          <polygon points="150,20 260,85 260,215 150,280 40,215 40,85" stroke="#B5762A" stroke-width="1" opacity="0.5"/>
+          <polygon points="150,50 235,100 235,200 150,250 65,200 65,100" stroke="#B5762A" stroke-width="0.5" opacity="0.3"/>
+          <line x1="150" y1="10" x2="150" y2="290" stroke="#B5762A" stroke-width="0.3" opacity="0.2"/>
+          <line x1="10"  y1="150" x2="290" y2="150" stroke="#B5762A" stroke-width="0.3" opacity="0.2"/>
+          <line x1="45"  y1="45"  x2="255" y2="255" stroke="#B5762A" stroke-width="0.3" opacity="0.2"/>
+          <line x1="255" y1="45"  x2="45"  y2="255" stroke="#B5762A" stroke-width="0.3" opacity="0.2"/>
+          <circle cx="150" cy="150" r="8" fill="#B5762A" opacity="0.4"/>
+          <circle cx="150" cy="150" r="3" fill="#B5762A" opacity="0.8"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <div class="stats-band" aria-label="Nos chiffres clés">
+      <div class="stat-item reveal">
+        <div class="number"><span class="stat-number" data-target="316">0</span></div>
+        <div class="stat-label">Avis Google</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.15s">
+        <div class="number"><span class="stat-number" data-target="4.2" data-decimals="1">0</span><span style="font-family:var(--font-display);color:var(--copper);font-size:2rem">/5</span></div>
+        <div class="stat-label">Note Moyenne</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.3s">
+        <div class="number"><span class="stat-number" data-target="6">0</span><span style="font-family:var(--font-display);color:var(--copper);font-size:2rem">j/7</span></div>
+        <div class="stat-label">Ouvert chaque semaine</div>
+      </div>
+    </div>
+
+    <!-- ─── 3 SPÉCIALITÉS VEDETTES ─── -->
+    <section class="specs-section" aria-labelledby="specs-heading">
+      <div class="section-header reveal">
+        <span class="label">À la carte</span>
+        <h2 id="specs-heading">Nos Spécialités</h2>
+        <p>Des saveurs authentiques préparées avec passion, chaque jour.</p>
+      </div>
+      <div class="dishes-grid">
+        <article class="dish-card reveal" style="transition-delay:0.1s">
+          <div class="dish-emoji">🫓</div>
+          <h3>Lahmacun</h3>
+          <p>La pizza turque par excellence — pâte fine et croustillante, garnie de viande hachée aux épices et légumes frais. Un classique incontournable.</p>
+          <div class="dish-arrow">→</div>
+        </article>
+        <article class="dish-card reveal" style="transition-delay:0.2s">
+          <div class="dish-emoji">🔥</div>
+          <h3>Adana Kebab</h3>
+          <p>Viande hachée épicée façonnée à la main, grillée lentement à la braise. La quintessence de la grillade anatolienne, servie avec riz pilaf et salade.</p>
+          <div class="dish-arrow">→</div>
+        </article>
+        <article class="dish-card reveal" style="transition-delay:0.3s">
+          <div class="dish-emoji">🥐</div>
+          <h3>Börek</h3>
+          <p>Feuilleté croustillant et doré, farci de fromage blanc et persil ou de viande hachée. Préparé chaque matin — à déguster encore chaud.</p>
+          <div class="dish-arrow">→</div>
+        </article>
+      </div>
+      <div style="text-align:center;margin-top:60px" class="reveal">
+        <a href="menu.html" class="btn btn-ghost">Explorez tout le menu →</a>
+      </div>
+    </section>
+
+    <!-- ─── AVIS CLIENTS ─── -->
+    <section class="reviews-section noise" aria-labelledby="reviews-heading">
+      <div class="reviews-header reveal">
+        <span class="label">316 avis Google</span>
+        <h2 id="reviews-heading">Ce que disent<br><em>nos clients</em></h2>
+      </div>
+      <div class="carousel-container">
+        <div class="carousel-track">
+          <div class="review-card">
+            <p class="review-quote">
+              "Une cuisine turque authentique et généreuse. On se croirait vraiment à Istanbul — les saveurs sont incomparables."
+            </p>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-author">— Client Google · Boulogne-Billancourt</p>
+          </div>
+          <div class="review-card">
+            <p class="review-quote">
+              "Nourriture incroyable, service chaleureux et atmosphère géniale. Une adresse à ne surtout pas manquer."
+            </p>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-author">— Client Google · Paris</p>
+          </div>
+          <div class="review-card">
+            <p class="review-quote">
+              "Très bon rapport qualité-prix, portions généreuses. Le lahmacun et le börek sont à tomber par terre."
+            </p>
+            <div class="review-stars">★★★★☆</div>
+            <p class="review-author">— Client Google · Issy-les-Moulineaux</p>
+          </div>
+          <div class="review-card">
+            <p class="review-quote">
+              "Délicieux et copieux. On y va régulièrement en famille et on est toujours aussi bien accueillis."
+            </p>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-author">— Client Google · Boulogne-Billancourt</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-dots" role="tablist" aria-label="Navigation du carrousel">
+        <button class="carousel-dot active" aria-label="Avis 1"></button>
+        <button class="carousel-dot" aria-label="Avis 2"></button>
+        <button class="carousel-dot" aria-label="Avis 3"></button>
+        <button class="carousel-dot" aria-label="Avis 4"></button>
+      </div>
+      <div class="google-badge reveal">
+        <strong style="color:var(--cream)">4.2 / 5</strong> · 316 avis Google &nbsp;·&nbsp;
+        <a href="https://maps.app.goo.gl/QNvLQimZy1smjtLL7" target="_blank" rel="noopener">Voir tous les avis →</a>
+      </div>
+    </section>
+
+    <!-- ─── INFOS PRATIQUES ─── -->
+    <section aria-labelledby="infos-heading">
+      <div class="infos-section">
+        <div class="infos-left">
+          <span class="label" id="infos-heading">Infos Pratiques</span>
+          <address style="font-style:normal">
+            <div class="hours-grid">
+              <div class="hours-row"><span class="day">Lundi – Samedi</span><span class="time">11h00 – 23h30</span></div>
+              <div class="hours-row closed"><span class="day">Dimanche</span><span class="time">Fermé</span></div>
+            </div>
+            <div class="address-block" style="margin-top:24px">
+              <p>41 Rue Nationale<br>92100 Boulogne-Billancourt<br>Hauts-de-Seine, Île-de-France</p>
+            </div>
+            <a href="tel:+33952563852" class="btn-call" style="display:inline-block;margin-top:28px;border-radius:2px;text-decoration:none">
+              📞 &nbsp;09 52 56 38 52
+            </a>
+            <br>
+            <a href="https://maps.app.goo.gl/QNvLQimZy1smjtLL7" target="_blank" rel="noopener" class="link-copper" style="display:inline-flex;margin-top:20px">
+              Voir sur Google Maps →
+            </a>
+          </address>
+        </div>
+        <div class="infos-right">
+          <iframe
+            src="https://maps.google.com/maps?q=48.8276578,2.2414733&z=16&output=embed"
+            title="ANADOLIA — 41 Rue Nationale, Boulogne-Billancourt"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">ANADOLIA</div>
+        <p class="footer-tagline">Cuisine turque authentique au cœur de Boulogne-Billancourt, à deux pas de Paris.</p>
+        <a href="https://maps.app.goo.gl/QNvLQimZy1smjtLL7" target="_blank" rel="noopener" class="footer-review-btn">
+          ⭐ Laisser un avis Google →
+        </a>
+      </div>
+      <nav class="footer-nav" aria-label="Navigation footer">
+        <h4>Pages</h4>
+        <a href="index.html">Accueil</a>
+        <a href="menu.html">Notre Menu</a>
+        <a href="histoire.html">Notre Histoire</a>
+        <a href="galerie.html">Galerie</a>
+      </nav>
+      <div class="footer-nap">
+        <h4>Nous Trouver</h4>
+        <address class="nap-block" style="font-style:normal">
+          <p>
+            <strong style="color:var(--cream)">ANADOLIA</strong><br>
+            41 Rue Nationale<br>
+            92100 Boulogne-Billancourt<br>
+            <a href="tel:+33952563852">+33 9 52 56 38 52</a><br>
+            <br>
+            Lun–Sam : 11h00 – 23h30<br>
+            Dimanche : Fermé
+          </p>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ANADOLIA · Tous droits réservés</p>
+      <a href="https://maps.app.goo.gl/QNvLQimZy1smjtLL7" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+  </footer>
+
+  <!-- Floating CTA -->
+  <div class="floating-cta" aria-label="Appeler ANADOLIA">
+    <a href="tel:+33952563852">📞 Appeler</a>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

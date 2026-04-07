@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie — ANADOLIA Restaurant Turc Boulogne-Billancourt</title>
+  <meta name="description" content="Galerie photos d'ANADOLIA : nos plats turcs, notre salle chaleureuse, notre équipe. Restaurant turc authentique au 41 Rue Nationale, Boulogne-Billancourt.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anadolia-boulogne.fr/galerie.html">
+  <meta property="og:title" content="Galerie — ANADOLIA Restaurant Turc Boulogne-Billancourt">
+  <meta property="og:description" content="Photos des plats, de la salle et de l'équipe d'ANADOLIA, restaurant turc authentique à Boulogne-Billancourt.">
+  <meta property="og:locale" content="fr_FR">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    .gallery-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      padding: 40px 5% 0;
+      background: var(--bg);
+      flex-wrap: wrap;
+    }
+    .gallery-filter-btn {
+      padding: 12px 24px;
+      font-family: var(--font-label);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+      background: none;
+      border: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .gallery-filter-btn:hover { color: var(--cream); border-color: rgba(181,118,42,0.3); }
+    .gallery-filter-btn.active {
+      background: var(--copper);
+      color: var(--bg);
+      border-color: var(--copper);
+    }
+
+    .gallery-section { padding: 40px 5% 80px; background: var(--bg); }
+    .masonry-grid { columns: 3 260px; column-gap: 12px; }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: opacity var(--transition);
+    }
+    .gallery-item.hidden { display: none; }
+
+    .gallery-item-inner {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.04);
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .gallery-item-inner:hover { border-color: rgba(181,118,42,0.3); transform: translateY(-3px); }
+
+    .gallery-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+    }
+    /* Varying heights for masonry feel */
+    .gallery-item:nth-child(1)  .gallery-placeholder { height: 280px; }
+    .gallery-item:nth-child(2)  .gallery-placeholder { height: 200px; }
+    .gallery-item:nth-child(3)  .gallery-placeholder { height: 340px; }
+    .gallery-item:nth-child(4)  .gallery-placeholder { height: 220px; }
+    .gallery-item:nth-child(5)  .gallery-placeholder { height: 300px; }
+    .gallery-item:nth-child(6)  .gallery-placeholder { height: 200px; }
+    .gallery-item:nth-child(7)  .gallery-placeholder { height: 260px; }
+    .gallery-item:nth-child(8)  .gallery-placeholder { height: 320px; }
+    .gallery-item:nth-child(9)  .gallery-placeholder { height: 200px; }
+    .gallery-item:nth-child(10) .gallery-placeholder { height: 280px; }
+    .gallery-item:nth-child(11) .gallery-placeholder { height: 240px; }
+    .gallery-item:nth-child(12) .gallery-placeholder { height: 300px; }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .gallery-item-inner:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay-icon { font-size: 2rem; }
+
+    .gallery-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 12px 16px;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .gallery-item-inner:hover .gallery-info { opacity: 1; }
+    .gallery-info-text {
+      font-size: 0.78rem;
+      color: var(--cream);
+      font-family: var(--font-body);
+    }
+
+    .gallery-cta {
+      text-align: center;
+      padding: 70px 5%;
+      background: var(--surface-2);
+      border-top: 1px solid rgba(181,118,42,0.1);
+    }
+    .gallery-cta p { font-size: 1.1rem; color: var(--cream-muted); margin-bottom: 8px; font-family: var(--font-display); font-style: italic; font-size: 1.4rem; }
+    .gallery-cta small { display: block; font-size: 0.85rem; color: rgba(200,185,154,0.5); margin-bottom: 28px; }
+
+    /* Lightbox override */
+    #lightbox-label {
+      font-size: 0.85rem;
+      color: var(--cream-muted);
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .masonry-grid { columns: 2 160px; }
+    }
+    @media (max-width: 480px) {
+      .masonry-grid { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-overlay"></div>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <nav class="mobile-nav">
+    <a href="index.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="histoire.html">Notre Histoire</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="tel:+33952563852" class="mobile-nav-phone">☎ 09 52 56 38 52</a>
+  </nav>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-logo">ANADOLIA</a>
+    <nav class="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="menu.html">Menu</a>
+      <a href="histoire.html">Notre Histoire</a>
+      <a href="galerie.html">Galerie</a>
+    </nav>
+    <a href="tel:+33952563852" class="btn btn-copper nav-cta">📞 Réserver</a>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+
+    <!-- Mini Hero -->
+    <section class="mini-hero noise">
+      <span class="label">ANADOLIA · En Images</span>
+      <h1>Notre Galerie</h1>
+      <p>Des plats, des moments, une atmosphère</p>
+      <div class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <span>Galerie</span>
+      </div>
+    </section>
+
+    <!-- Filter buttons -->
+    <div class="gallery-filter-bar" role="tablist" aria-label="Filtrer la galerie">
+      <button class="gallery-filter-btn active" data-gfilter="all">Tous</button>
+      <button class="gallery-filter-btn" data-gfilter="plats">Nos Plats</button>
+      <button class="gallery-filter-btn" data-gfilter="salle">La Salle</button>
+      <button class="gallery-filter-btn" data-gfilter="equipe">L'Équipe</button>
+      <button class="gallery-filter-btn" data-gfilter="moments">Les Moments</button>
+    </div>
+
+    <!-- Masonry Grid -->
+    <section class="gallery-section" aria-label="Galerie photos ANADOLIA">
+      <div class="masonry-grid">
+
+        <div class="gallery-item reveal" data-gcategory="plats" data-label="Lahmacun maison — ANADOLIA Boulogne-Billancourt">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🫓</span>
+              <span class="gallery-label">Lahmacun maison</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Lahmacun maison · Nos Plats</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="salle" data-label="La salle du restaurant — ANADOLIA">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🍽️</span>
+              <span class="gallery-label">La salle du restaurant</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">La salle · Ambiance</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="plats" data-label="Adana Kebab grillé — ANADOLIA Boulogne-Billancourt">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🔥</span>
+              <span class="gallery-label">Adana Kebab grillé</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Adana Kebab · Nos Plats</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="moments" data-label="Un repas en famille — ANADOLIA">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">👨‍👩‍👧‍👦</span>
+              <span class="gallery-label">Un repas en famille</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Repas en famille · Les Moments</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="plats" data-label="Mezze assortiment — ANADOLIA">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🥗</span>
+              <span class="gallery-label">Mezze assortiment</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Mezze Maison · Nos Plats</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="equipe" data-label="Notre équipe — ANADOLIA Boulogne-Billancourt">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">👨‍🍳</span>
+              <span class="gallery-label">Notre équipe passionnée</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Notre équipe · Les Cuisiniers</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="plats" data-label="Börek croustillant — ANADOLIA">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🥐</span>
+              <span class="gallery-label">Börek croustillant du matin</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Börek · Nos Spécialités</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="plats" data-label="Baklava aux pistaches — ANADOLIA">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🍯</span>
+              <span class="gallery-label">Baklava aux pistaches d'Antep</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Baklava · Nos Desserts</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="moments" data-label="Thé turc çay — ANADOLIA">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🫖</span>
+              <span class="gallery-label">Le rituel du thé turc</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Çay Turc · Les Moments</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="salle" data-label="Ambiance du restaurant — ANADOLIA Boulogne-Billancourt">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🕯️</span>
+              <span class="gallery-label">L'ambiance du soir</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Ambiance · La Salle</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="plats" data-label="Pide fromage — ANADOLIA">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🫕</span>
+              <span class="gallery-label">Pide fromage fondant</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Pide Fromage · Nos Spécialités</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-gcategory="plats" data-label="Künefe chaud — ANADOLIA Boulogne-Billancourt">
+          <div class="gallery-item-inner">
+            <div class="gallery-placeholder">
+              <span style="font-size:3rem">🧀</span>
+              <span class="gallery-label">Künefe chaud du four</span>
+            </div>
+            <div class="gallery-overlay"><span class="gallery-overlay-icon">🔍</span></div>
+            <div class="gallery-info"><span class="gallery-info-text">Künefe · Nos Desserts</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="gallery-cta reveal">
+      <p>"Ces photos vous donnent faim ?"</p>
+      <small>Rejoignez-nous au 41 Rue Nationale, Boulogne-Billancourt</small>
+      <a href="tel:+33952563852" class="btn-call">📞 &nbsp;09 52 56 38 52</a>
+    </div>
+
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Visualiseur de photo" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Fermer">✕</button>
+    <button id="lightbox-prev" class="lightbox-btn lightbox-prev" aria-label="Photo précédente">‹</button>
+    <div class="lightbox-content">
+      <div class="lightbox-placeholder">
+        <span style="font-size:3rem" id="lightbox-emoji">🫓</span>
+        <p style="font-size:0.9rem;color:var(--cream-muted)">Photo disponible bientôt</p>
+        <p id="lightbox-label" style="font-size:0.8rem;color:rgba(200,185,154,0.4)"></p>
+      </div>
+    </div>
+    <button id="lightbox-next" class="lightbox-btn lightbox-next" aria-label="Photo suivante">›</button>
+  </div>
+
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">ANADOLIA</div>
+        <p class="footer-tagline">Cuisine turque authentique au cœur de Boulogne-Billancourt, à deux pas de Paris.</p>
+        <a href="https://maps.app.goo.gl/QNvLQimZy1smjtLL7" target="_blank" rel="noopener" class="footer-review-btn">⭐ Laisser un avis Google →</a>
+      </div>
+      <nav class="footer-nav">
+        <h4>Pages</h4>
+        <a href="index.html">Accueil</a>
+        <a href="menu.html">Notre Menu</a>
+        <a href="histoire.html">Notre Histoire</a>
+        <a href="galerie.html">Galerie</a>
+      </nav>
+      <div class="footer-nap">
+        <h4>Nous Trouver</h4>
+        <address class="nap-block" style="font-style:normal">
+          <p><strong style="color:var(--cream)">ANADOLIA</strong><br>41 Rue Nationale<br>92100 Boulogne-Billancourt<br><a href="tel:+33952563852">+33 9 52 56 38 52</a><br><br>Lun–Sam : 11h00 – 23h30<br>Dimanche : Fermé</p>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ANADOLIA · Tous droits réservés</p>
+      <a href="https://maps.app.goo.gl/QNvLQimZy1smjtLL7" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+  </footer>
+
+  <div class="floating-cta"><a href="tel:+33952563852">📞 Appeler</a></div>
+
+  <script src="js/main.js" defer></script>
+  <script defer>
+    // Gallery filter
+    document.addEventListener('DOMContentLoaded', () => {
+      const btns  = document.querySelectorAll('.gallery-filter-btn');
+      const items = document.querySelectorAll('.gallery-item');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.gfilter;
+          items.forEach(item => {
+            const match = f === 'all' || item.dataset.gcategory === f;
+            item.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // Update lightbox emoji on open
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const lightboxEmoji = document.getElementById('lightbox-emoji');
+      galleryItems.forEach(item => {
+        item.addEventListener('click', () => {
+          if (lightboxEmoji) {
+            const emoji = item.querySelector('.gallery-placeholder span:first-child');
+            if (emoji) lightboxEmoji.textContent = emoji.textContent;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
