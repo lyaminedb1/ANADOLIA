@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact — Cabinet Sylvie Barrucand, Avocat Annecy 74000</title>
+  <meta name="description" content="Contacter Maître Sylvie Barrucand, avocat à Annecy. 2 Bis Avenue de Brogny, 74000 Annecy. ☎ 04 50 52 70 51. Fax: 04 50 45 95 31. Email: barrucandavocat@free.fr. Lun–Ven 9h–18h.">
+  <meta name="robots" content="index, follow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ─── Contact Form ─── */
+    .contact-form-section {
+      padding: 80px 5%;
+      background: var(--bg);
+    }
+    .contact-form-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-group label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      padding: 14px 18px;
+      outline: none;
+      transition: border-color var(--transition);
+      border-radius: var(--radius);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(184,150,46,0.5);
+    }
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .form-group select option { background: var(--surface); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--cream-muted);
+      opacity: 0.6;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+    .form-submit {
+      margin-top: 8px;
+      width: 100%;
+      padding: 16px;
+      background: var(--gold);
+      color: var(--bg);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .form-submit:hover { background: var(--gold-light); }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="page-overlay"></div>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <a href="index.html">Accueil</a>
+    <a href="domaines.html">Domaines</a>
+    <a href="parcours.html">Parcours</a>
+    <a href="contact.html">Contact</a>
+    <a href="tel:+33450527051" class="mobile-nav-phone">☎ 04 50 52 70 51</a>
+  </nav>
+
+  <header class="navbar" role="banner">
+    <a href="index.html" class="nav-logo">
+      BARRUCAND
+      <small>Avocat · Annecy</small>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="domaines.html">Domaines</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="tel:+33450527051" class="btn btn-gold nav-cta">☎ 04 50 52 70 51</a>
+    <button class="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ─── MINI HERO ─── -->
+    <section class="mini-hero noise" aria-labelledby="page-title">
+      <span class="label">Cabinet Barrucand</span>
+      <h1 id="page-title">Nous<br><em>Contacter</em></h1>
+      <p>Prenez rendez-vous avec Maître Sylvie Barrucand pour une première consultation.</p>
+    </section>
+
+    <!-- ─── CONTACT GRID ─── -->
+    <section class="contact-section" aria-label="Coordonnées du cabinet">
+      <div class="contact-left reveal-left">
+        <span class="label">Coordonnées</span>
+
+        <div class="contact-info-item">
+          <span class="info-label">Adresse</span>
+          <span class="info-value">
+            2 Bis Avenue de Brogny<br>
+            74000 Annecy<br>
+            Haute-Savoie
+          </span>
+        </div>
+        <div class="contact-divider"></div>
+
+        <div class="contact-info-item">
+          <span class="info-label">Téléphone</span>
+          <span class="info-value">
+            <a href="tel:+33450527051">04 50 52 70 51</a>
+          </span>
+        </div>
+        <div class="contact-divider"></div>
+
+        <div class="contact-info-item">
+          <span class="info-label">Fax</span>
+          <span class="info-value">04 50 45 95 31</span>
+        </div>
+        <div class="contact-divider"></div>
+
+        <div class="contact-info-item">
+          <span class="info-label">Email</span>
+          <span class="info-value">
+            <a href="mailto:barrucandavocat@free.fr">barrucandavocat@free.fr</a>
+          </span>
+        </div>
+        <div class="contact-divider"></div>
+
+        <div class="contact-info-item">
+          <span class="info-label">Horaires</span>
+          <span class="info-value">
+            Lundi – Vendredi<br>
+            09h00 – 18h00<br>
+            <span style="color:var(--cream-muted);font-size:0.82rem">Sur rendez-vous recommandé</span>
+          </span>
+        </div>
+        <div class="contact-divider"></div>
+
+        <div class="contact-info-item">
+          <span class="info-label">Barreau</span>
+          <span class="info-value">
+            Barreau d'Annecy<br>
+            <span style="color:var(--cream-muted);font-size:0.82rem">Cour d'appel de Chambéry</span>
+          </span>
+        </div>
+
+      </div>
+      <div class="contact-right">
+        <iframe
+          src="https://maps.google.com/maps?q=2+Bis+Avenue+de+Brogny+74000+Annecy&z=16&output=embed"
+          title="Cabinet Barrucand — 2 Bis Avenue de Brogny, Annecy"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- ─── FORMULAIRE ─── -->
+    <section class="contact-form-section" aria-labelledby="form-heading">
+      <div class="contact-form-wrap">
+        <div style="text-align:center;margin-bottom:50px" class="reveal">
+          <span class="label">Formulaire de contact</span>
+          <h2 id="form-heading" style="margin-bottom:16px">Exposez votre situation</h2>
+          <p style="color:var(--cream-muted);font-size:0.92rem;line-height:1.7;max-width:500px;margin:0 auto">
+            Décrivez brièvement votre situation. Maître Barrucand vous recontactera
+            dans les meilleurs délais pour un premier entretien.
+          </p>
+        </div>
+
+        <form action="#" method="post" class="reveal" aria-label="Formulaire de contact">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prenom">Prénom</label>
+              <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" autocomplete="given-name" required>
+            </div>
+            <div class="form-group">
+              <label for="nom">Nom</label>
+              <input type="text" id="nom" name="nom" placeholder="Votre nom" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="votre@email.fr" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" name="telephone" placeholder="06 XX XX XX XX" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="domaine">Domaine concerné</label>
+            <select id="domaine" name="domaine">
+              <option value="" disabled selected>Choisissez un domaine</option>
+              <option value="famille">Droit de la famille</option>
+              <option value="travail">Droit du travail</option>
+              <option value="civil">Droit civil</option>
+              <option value="autre">Autre / Je ne sais pas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Votre situation</label>
+            <textarea id="message" name="message" placeholder="Décrivez brièvement votre situation juridique..." required></textarea>
+          </div>
+          <p class="form-note">
+            Les informations communiquées via ce formulaire sont strictement confidentielles
+            et couvertes par le secret professionnel de l'avocat. Elles ne seront utilisées
+            qu'aux fins de vous recontacter et de traiter votre demande.
+          </p>
+          <button type="submit" class="form-submit" style="margin-top:24px">
+            Envoyer ma demande →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ─── MENTION DÉONTOLOGIE ─── -->
+    <section style="padding:50px 5%;background:var(--surface-2);text-align:center" aria-label="Mentions déontologiques">
+      <p class="reveal" style="color:var(--cream-muted);font-size:0.82rem;line-height:1.8;max-width:700px;margin:0 auto">
+        Maître Sylvie Barrucand est inscrite au Barreau d'Annecy (SIRET : 394 703 565 00017).
+        Conformément aux règles de la déontologie des avocats, les honoraires sont fixés
+        en accord avec le client lors du premier entretien, en tenant compte de la nature
+        et de la complexité de l'affaire. L'aide juridictionnelle peut être accordée sous
+        conditions de ressources.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          BARRUCAND
+          <small>Avocat · Barreau d'Annecy</small>
+        </div>
+        <p class="footer-tagline">Cabinet Sylvie Barrucand — Conseil et défense de vos droits depuis 1993 au cœur d'Annecy.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigation footer">
+        <h4>Pages</h4>
+        <a href="index.html">Accueil</a>
+        <a href="domaines.html">Domaines d'Expertise</a>
+        <a href="parcours.html">Parcours</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-nap">
+        <h4>Nous Trouver</h4>
+        <address class="nap-block" style="font-style:normal">
+          <p>
+            <strong style="color:var(--cream)">Maître Sylvie Barrucand</strong><br>
+            2 Bis Avenue de Brogny<br>
+            74000 Annecy<br>
+            <a href="tel:+33450527051">04 50 52 70 51</a><br>
+            <a href="mailto:barrucandavocat@free.fr">barrucandavocat@free.fr</a><br>
+            <br>
+            Lun–Ven : 09h00 – 18h00
+          </p>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Cabinet Sylvie Barrucand · Tous droits réservés · Barreau d'Annecy</p>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <div class="floating-cta" aria-label="Appeler le cabinet">
+    <a href="tel:+33450527051">☎ Appeler</a>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
